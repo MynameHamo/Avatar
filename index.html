@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar World</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="logo">
+                <i class="fas fa-mountain"></i>
+                <span>Avatar</span>
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav>
+                <ul id="navbar">
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Clans</a></li>
+                    <li><a href="#"><i class="fas fa-video"></i> Videos</a></li>
+                    <li><a href="#"><i class="fas fa-images"></i> Photos</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#" class="btn-join">Join Now</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge">Pandora Awaits</div>
+                <h1>AVATAR</h1>
+                <h2>THE WORLD OF PANDORA</h2>
+                <p>Step into the breathtaking world of Pandora, where the Na'vi people live in harmony with nature.
+                    Explore floating mountains, bioluminescent forests, and connect with the spiritual energy of Eywa.
+                </p>
+                <div class="buttons">
+                    <button class="btn-primary">Explore Now</button>
+                    <button class="btn-secondary">Watch Trailer <i class="fas fa-play-circle"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navbar = document.getElementById('navbar');
+        const navLinks = navbar.querySelectorAll('a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navbar.classList.toggle('active');
+        });
+
+        // إغلاق القائمة عند النقر على أي رابط
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navbar.classList.remove('active');
+            });
+        });
+
+        // إغلاق القائمة عند تغيير حجم الشاشة
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                hamburger.classList.remove('active');
+                navbar.classList.remove('active');
+            }
+        });
+
+        // تأثير كتابة النص في العنوان
+        document.addEventListener('DOMContentLoaded', function () {
+            const title = document.querySelector('.hero-text h1');
+            const text = title.textContent;
+            title.textContent = '';
+
+            let i = 0;
+            function typeWriter() {
+                if (i < text.length) {
+                    title.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+
+            // بدء تأثير الكتابة بعد تحميل الصفحة
+            setTimeout(typeWriter, 500);
+        });
+    </script>
+</body>
+
+</html>
